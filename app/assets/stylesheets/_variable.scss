@@ -1,0 +1,21 @@
+// 1. Functions
+@function to-rem($pixels) {
+  @return calc($pixels / 16 * 1rem);
+}
+
+// 2. Color Palette
+$primary: #6366f1; // Indigo 500
+$primary-hover: #4f46e5; // Indigo 600
+$bg-color: #f3f4f6; // Gray 100
+$card-bg: #ffffff;
+$text-main: #1f2937; // Gray 800
+$text-muted: #6b7280; // Gray 500
+$border-color: #e5e7eb; // Gray 200
+
+$safe: #10b981; // Emerald 500 (Success)
+$danger: #ef4444; // Red 500 (Error)
+$gray: #9ca3af; // Gray 400
+
+// 3. Globals
+$radius: to-rem(8);
+$shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);

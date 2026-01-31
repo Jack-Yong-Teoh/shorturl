@@ -1,0 +1,169 @@
+.short-url {
+  max-width: to-rem(800);
+  margin: to-rem(64) auto;
+  padding: 0 to-rem(16);
+  font-family: -apple-system, sans-serif;
+  color: $text-main;
+
+  // 1. Header Section
+  &__header {
+    text-align: center;
+    margin-bottom: to-rem(32);
+
+    h1 {
+      font-size: to-rem(40);
+      margin-bottom: to-rem(8);
+      color: $primary;
+    }
+
+    p {
+      color: $text-muted;
+    }
+  }
+
+  // 2. Alert Messages
+  &__alert {
+    padding: to-rem(16);
+    border-radius: $radius;
+    margin-bottom: to-rem(24);
+
+    &--success {
+      background-color: rgba($safe, 0.1);
+      color: darken($safe, 20%);
+      border: 1px solid rgba($safe, 0.2);
+    }
+
+    &--error {
+      background-color: rgba($danger, 0.1);
+      color: darken($danger, 20%);
+      border: 1px solid rgba($danger, 0.2);
+    }
+  }
+
+  // 3. Form Card
+  &__card {
+    background: $card-bg;
+    padding: to-rem(32);
+    border-radius: $radius;
+    box-shadow: $shadow;
+    margin-bottom: to-rem(32);
+
+    &__form-group {
+      margin-bottom: to-rem(24);
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: to-rem(8);
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: to-rem(12);
+        border: 1px solid $border-color;
+        border-radius: $radius;
+        font-size: to-rem(16);
+        box-sizing: border-box;
+        transition: all 0.2s;
+
+        &:focus {
+          outline: none;
+          border-color: $primary;
+          box-shadow: 0 0 0 3px rgba($primary, 0.2);
+        }
+      }
+
+      &__hint {
+        font-size: to-rem(14);
+        color: $text-muted;
+        margin-top: to-rem(4);
+      }
+
+      &__prefix {
+        display: flex;
+        align-items: center;
+        gap: to-rem(8);
+
+        span {
+          background: $bg-color;
+          color: $text-muted;
+          padding: to-rem(12);
+          border: 1px solid $border-color;
+          border-radius: $radius;
+        }
+
+        input {
+          flex: 1;
+        }
+      }
+    }
+
+    &__btn {
+      display: block;
+      width: 100%;
+      padding: to-rem(12);
+      background-color: $primary;
+      color: white;
+      border: none;
+      border-radius: $radius;
+      font-size: to-rem(16);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background-color: $primary-hover;
+      }
+    }
+  }
+
+  // 4. Table Section
+  &__table-wrapper {
+    background: $card-bg;
+    border-radius: $radius;
+    box-shadow: $shadow;
+    overflow: hidden;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+
+      th,
+      td {
+        padding: to-rem(16);
+        text-align: left;
+        border-bottom: 1px solid $border-color;
+      }
+
+      th {
+        background-color: lighten($bg-color, 2%);
+        font-weight: 600;
+        font-size: to-rem(14);
+        color: $text-muted;
+        text-transform: uppercase;
+      }
+
+      tr:hover {
+        background-color: lighten($bg-color, 4%);
+      }
+
+      // Specifically targeting links inside table
+      a {
+        color: $primary;
+        text-decoration: none;
+        font-weight: 600;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    &__badge {
+      background: $bg-color;
+      padding: to-rem(4) to-rem(8);
+      border-radius: to-rem(999);
+      font-size: to-rem(12);
+      font-weight: 600;
+    }
+  }
+}
