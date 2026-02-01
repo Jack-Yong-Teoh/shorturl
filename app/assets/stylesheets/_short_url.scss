@@ -117,6 +117,12 @@
           box-shadow: 0 0 0 3px rgba($primary, 0.2);
         }
       }
+
+      &__hint {
+        font-size: to-rem(14);
+        color: $text-muted;
+        margin-top: to-rem(4);
+      }
     }
 
     &__btn {

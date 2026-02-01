@@ -7,10 +7,6 @@
     <p>Shorten your links, track your clicks.</p>
   </div>
 
-  <% if flash[:notice] %>
-    <div class="short-url__alert short-url__alert--success"><%= flash[:notice] %></div>
-  <% end %>
-
 <div class="short-url__card">
     <%= form_with model: @short_url, url: urls_path, local: true do |f| %>
       
@@ -38,6 +34,7 @@
               class: "short-url__card__prefix__input #{@short_url.errors[:short_code].any? ? 'input-error' : ''}" %>
         </div>
         
+        <div class="short-url__card__prefix__hint">Leave empty for a random code. Max 15 chars.</div>
         <% if @short_url.errors[:short_code].any? %>
           <div class="short-url__field-error">
             Custom alias <%= @short_url.errors[:short_code].first %>
@@ -52,7 +49,7 @@
   <div id="local-history-section" style="display: none;" data-local-history-target="section">
     <div class="short-url__header" style="text-align: left; margin-bottom: 1rem;">
       <h3>My Recent URLs</h3>
-    </div>
+    </>
 
     <div class="short-url__table-wrapper">
       <table id="history-table">

@@ -15,8 +15,8 @@ class UrlsController < ApplicationController
         created_code: @short_url.short_code,
         created_original: @short_url.original_url,
         created_id: @short_url.id,
-        notice: "Short URL Generated Successfully"
-      )
+      ),
+      notice: "Short URL Generated Successfully"
     else
       render :new, status: :unprocessable_entity
     end
