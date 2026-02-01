@@ -19,6 +19,10 @@
     font-size: to-rem(14);
     font-weight: 500;
     margin: 0;
+
+    @media (max-width: 430px) {
+      font-size: to-rem(12);
+    }
   }
 
   a {

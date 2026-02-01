@@ -15,10 +15,29 @@
       font-size: to-rem(40);
       margin-bottom: to-rem(8);
       color: $primary;
+
+      @media (max-width: 430px) {
+        font-size: to-rem(32);
+      }
+    }
+
+    h3 {
+      font-size: to-rem(18);
+
+      @media (max-width: 430px) {
+        font-size: to-rem(16);
+      }
     }
 
     p {
-      color: $text-muted;
+      margin: to-rem(10) 0 to-rem(10) 0 !important;
+      font-weight: 550 !important;
+      font-size: to-rem(14);
+      color: rgba($text-muted, 0.8);
+
+      @media (max-width: 430px) {
+        font-size: to-rem(12);
+      }
     }
   }
 
@@ -47,6 +66,14 @@
     box-shadow: $shadow;
     margin-bottom: to-rem(32);
 
+    @media (max-width: 769px) {
+      padding: to-rem(24);
+    }
+
+    @media (max-width: 430px) {
+      padding: to-rem(18);
+    }
+
     &__form-group {
       margin-bottom: to-rem(24);
 
@@ -54,6 +81,10 @@
         display: block;
         font-weight: 600;
         margin-bottom: to-rem(8);
+
+        @media (max-width: 430px) {
+          font-size: to-rem(14);
+        }
       }
 
       &__input {
@@ -72,6 +103,10 @@
           outline: none;
           border-color: $primary;
           box-shadow: 0 0 0 3px rgba($primary, 0.2);
+        }
+
+        @media (max-width: 430px) {
+          font-size: to-rem(14);
         }
       }
 
@@ -96,6 +131,10 @@
         padding: to-rem(12);
         border: 1px solid $border-color;
         border-radius: $radius;
+
+        @media (max-width: 430px) {
+          font-size: to-rem(14);
+        }
       }
 
       &__input {
@@ -111,6 +150,10 @@
           background-color 0.2s,
           box-shadow 0.2s;
 
+        @media (max-width: 430px) {
+          font-size: to-rem(14);
+        }
+
         &:focus {
           outline: none;
           border-color: $primary;
@@ -122,6 +165,10 @@
         font-size: to-rem(14);
         color: $text-muted;
         margin-top: to-rem(4);
+
+        @media (max-width: 430px) {
+          font-size: to-rem(12);
+        }
       }
     }
 
@@ -129,6 +176,7 @@
       display: block;
       width: 100%;
       padding: to-rem(12);
+      margin-top: to-rem(40);
       background-color: $primary;
       color: $white;
       border: none;
@@ -137,6 +185,11 @@
       font-weight: 600;
       cursor: pointer;
       transition: background-color 0.2s;
+
+      @media (max-width: 430px) {
+        margin-top: to-rem(30);
+        font-size: to-rem(14);
+      }
 
       &:hover {
         background-color: $primary-hover;
@@ -248,7 +301,12 @@
 
   &__public__global__list {
     color: $text-muted;
+    font-size: to-rem(14);
     text-decoration: none;
+
+    @media (max-width: 430px) {
+      font-size: to-rem(12);
+    }
 
     &:hover {
       color: $primary;
