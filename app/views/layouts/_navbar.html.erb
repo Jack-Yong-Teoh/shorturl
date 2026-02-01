@@ -8,19 +8,24 @@
     </div>
 
     <div class="navbar__links">
-      <%= link_to "Home", root_path, class: "navbar__link #{'navbar__link--active' if current_page?(root_path)}" %>
+      <%= link_to "Home", root_path, class: "navbar__link #{active_nav_class(root_path)}" %>
       
-      <%= link_to "Global", urls_path, class: "navbar__link #{'navbar__link--active' if current_page?(urls_path)}" %>
+      <%= link_to "Global", urls_path, class: "navbar__link #{active_nav_class(urls_path)}" %>
       
-      <%= link_to "About", about_path, class: "navbar__link #{'navbar__link--active' if current_page?(about_path)}" %>
+      <%= link_to "About", about_path, class: "navbar__link #{active_nav_class(about_path)}" %>
     </div>
 
-    <div class="navbar__lang">
-      <select class="navbar__lang__select">
-        <option value="en">🇺🇸 EN</option>
-        <option value="zh">🇨🇳 CN</option>
-        <option value="ms">🇲🇾 MS</option>
-      </select>
+    <div class="navbar__repo">
+      <%= link_to "https://gitlab.com/yongjack010413/url-shortener", target: "_blank", class: "navbar__repo__btn" do %>
+        <svg width="24" height="24" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg" class="navbar__repo__icon">
+          <path d="M366.433 175.861L299.083 40.59C297.647 36.195 291.685 36.195 290.249 40.59L262.115 127.18H117.892L89.7508 40.59C88.3148 36.195 82.3534 36.195 80.9174 40.59L13.5668 175.861C11.5317 182.115 13.6269 189.034 18.7766 192.771L190.003 317.027L361.223 192.771C366.38 189.034 368.468 182.115 366.433 175.861Z" fill="#E24329"/>
+          <path d="M361.223 192.771L190.003 317.027V127.18H262.115L361.223 192.771Z" fill="#FC6D26"/>
+          <path d="M18.7766 192.771L190.003 317.027V127.18H117.892L18.7766 192.771Z" fill="#FC6D26"/>
+          <path d="M18.7766 192.771L117.892 127.18L89.7508 40.59L13.5668 175.861C11.5317 182.115 13.6269 189.034 18.7766 192.771Z" fill="#FCA326"/>
+          <path d="M361.223 192.771L262.115 127.18L290.249 40.59L366.433 175.861C368.468 182.115 366.38 189.034 361.223 192.771Z" fill="#FCA326"/>
+        </svg>
+        <span class="navbar__repo__text">GitLab</span>
+      <% end %>
     </div>
 
   </div>

@@ -35,6 +35,11 @@
   &__links {
     display: flex;
     gap: to-rem(32);
+    margin: 0 to-rem(10);
+
+    @media (max-width: 769px) {
+      gap: to-rem(20);
+    }
   }
 
   &__link {
@@ -54,20 +59,37 @@
     }
   }
 
-  &__lang {
-    &__select {
-      background: $bg-color;
+  &__repo {
+    &__btn {
+      display: flex;
+      align-items: center;
+      gap: to-rem(8);
+      padding: to-rem(6) to-rem(12);
+      background-color: $bg-color;
       border: 1px solid $border-color;
       border-radius: to-rem(6);
-      padding: to-rem(6) to-rem(12);
-      font-size: to-rem(14);
+      text-decoration: none;
       color: $text-main;
-      cursor: pointer;
-      outline: none;
+      font-size: to-rem(14);
+      font-weight: 500;
+      transition: all 0.2s ease;
 
-      &:focus {
+      &:hover {
         border-color: $primary;
+        background-color: rgba($primary, 0.05);
+        transform: translateY(-1px);
       }
+    }
+
+    &__text {
+      @media (max-width: 769px) {
+        display: none;
+      }
+    }
+
+    &__icon {
+      width: to-rem(18);
+      height: to-rem(18);
     }
   }
 }

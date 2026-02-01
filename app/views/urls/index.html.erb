@@ -30,15 +30,19 @@
             </td>
 
             <td>
-              <span class="short-url__table-wrapper__badge"><%= url.click_count || 0 %></span>
+              <span class="short-url__table-wrapper__clicks"><%= url.click_count || 0 %></span>
             </td>
 
             <td>
-               <%= link_to "Stats", stats_url_path(url), class: "short-url__table-wrapper__badge", style: "cursor: pointer; border: 1px solid #ccc; text-decoration: none; color: inherit;" %>
+               <%= link_to "Stats", url_path(url), class: "short-url__table-wrapper__badge", style: "cursor: pointer; border: 1px solid #ccc; text-decoration: none; color: inherit;" %>
             </td>
           </tr>
         <% end %>
       </tbody>
     </table>
+  </div>
+
+  <div class="short-url__pagination">
+    <%= paginate @urls, window: 1, outer_window: 1 %>
   </div>
 </div>

@@ -91,7 +91,7 @@
       &__span {
         flex-shrink: 0;
         box-sizing: border-box;
-        background: $bg-color;
+        background: rgba($bg-color, 0.8);
         color: $text-muted;
         padding: to-rem(12);
         border: 1px solid $border-color;
@@ -130,7 +130,7 @@
       width: 100%;
       padding: to-rem(12);
       background-color: $primary;
-      color: white;
+      color: $white;
       border: none;
       border-radius: $radius;
       font-size: to-rem(16);
@@ -162,7 +162,7 @@
       }
 
       th {
-        background-color: color.adjust($bg-color, $lightness: 2%);
+        background-color: color.adjust($bg-color, $lightness: 5%);
         font-weight: 600;
         font-size: to-rem(14);
         color: $text-muted;
@@ -183,12 +183,30 @@
       }
     }
 
-    &__badge {
-      background: $bg-color;
+    &__clicks {
       padding: to-rem(4) to-rem(8);
       border-radius: to-rem(999);
       font-size: to-rem(12);
       font-weight: 600;
+    }
+
+    &__badge {
+      display: inline-block;
+      padding: to-rem(6) to-rem(12);
+      border: 1px solid $border-color !important;
+      border-radius: to-rem(6);
+      color: $text-muted !important;
+      text-decoration: none !important;
+      font-size: to-rem(14);
+      font-weight: 500;
+      transition: all 0.2s;
+      cursor: pointer;
+
+      &:hover {
+        background-color: color.adjust($bg-color, $lightness: 2%);
+        border-color: $primary !important;
+        color: $primary !important;
+      }
     }
   }
 
@@ -213,25 +231,6 @@
     }
   }
 
-  .btn-stats {
-    display: inline-block;
-    padding: to-rem(6) to-rem(12);
-    border: 1px solid $border-color;
-    border-radius: to-rem(6);
-    color: $text-muted;
-    text-decoration: none !important;
-    font-size: to-rem(14);
-    font-weight: 500;
-    transition: all 0.2s;
-    cursor: pointer;
-
-    &:hover {
-      background-color: color.adjust($bg-color, $lightness: 2%);
-      border-color: $primary;
-      color: $primary;
-    }
-  }
-
   &__public__global__list {
     color: $text-muted;
     text-decoration: none;
@@ -239,23 +238,5 @@
     &:hover {
       color: $primary;
     }
-  }
-}
-
-.copy-icon-wrapper {
-  display: inline-flex;
-  align-items: center;
-  margin-left: to-rem(8);
-  cursor: pointer;
-  color: $text-muted;
-  transition: color 0.2s;
-
-  svg {
-    width: to-rem(16);
-    height: to-rem(16);
-  }
-
-  &:hover {
-    color: $primary;
   }
 }

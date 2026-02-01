@@ -1,6 +1,6 @@
 class UrlsController < ApplicationController
   def index
-    @urls = ShortUrl.order(created_at: :desc).limit(20)
+    @urls = ShortUrl.order(created_at: :desc).page(params[:page]).per(10)
   end
 
   def new
@@ -23,6 +23,10 @@ class UrlsController < ApplicationController
   end
 
   def show
+    @short_url = ShortUrl.find(params[:id])
+  end
+
+  def visit
     @short_url = ShortUrl.find_by!(short_code: params[:short_code])
     @short_url.url_analytics.create(ip_address: request.remote_ip)
     @short_url.increment!(:click_count)
@@ -32,6 +36,7 @@ class UrlsController < ApplicationController
   private
 
   def url_params
+    # only permit original_url and short_code
     params.require(:short_url).permit(:original_url, :short_code)
   end
 end

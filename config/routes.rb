@@ -3,13 +3,9 @@ Rails.application.routes.draw do
 
   root "urls#new"
 
-  resources :urls, only: [ :index, :create ] do
-    member do
-      get :stats
-    end
-  end
+  resources :urls, only: [ :index, :create, :show ]
 
   get "/about", to: "pages#about", as: :about
 
-  get "/:short_code", to: "urls#show", as: :short
+  get "/:short_code", to: "urls#visit", as: :short
 end

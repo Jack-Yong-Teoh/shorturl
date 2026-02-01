@@ -48,7 +48,7 @@ export default class extends Controller {
     history.forEach((item) => {
       const fullShortUrl = `${window.location.host}/${item.code}`;
       const shortUrlHref = `${window.location.origin}/${item.code}`;
-      const statsUrl = `${window.location.origin}/urls/${item.id}/stats`;
+      const statsUrl = `${window.location.origin}/urls/${item.id}`;
 
       const tr = document.createElement("tr");
 
@@ -72,7 +72,7 @@ export default class extends Controller {
            </div>
         </td>
         <td>
-          <a href="${statsUrl}" class="btn-stats">Stats</a>
+          <a href="${statsUrl}" class="short-url__table-wrapper__badge">Stats</a>
         </td>
       `;
       this.tbodyTarget.appendChild(tr);
