@@ -1,7 +1,7 @@
 <div class="short-url">
   
   <div class="short-url__header" style="display: flex; justify-content: space-between; align-items: center;">
-    <h3 style="margin: 0;">Recent URLs</h3>
+    <h3 style="margin: 0;">Global URLs</h3>
     <%= link_to "+ New Short Link", root_path, class: "short-url__card__btn", style: "width: auto; display: inline-block; padding: 0.5rem 1rem; margin: 0; font-size: 0.9rem; text-decoration: none;" %>
   </div>
 
@@ -11,7 +11,7 @@
         <tr>
           <th>Short Link</th>
           <th>Original URL</th>
-          <th>Clicks</th>
+          <th class="text-center">Clicks</th>
           <th>Actions</th>
         </tr>
       </thead>
@@ -22,15 +22,21 @@
               <%= link_to short_url(short_code: url.short_code), short_url(short_code: url.short_code), target: "_blank" %>
             </td>
             
-            <td style="max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+            <td class= "short-url__table-wrapper__original__url">
               <% if url.title.present? %>
                 <strong><%= url.title %></strong><br>
               <% end %>
-              <span style="color: #6b7280; font-size: 0.875rem;"><%= url.original_url %></span>
+              <span class="short-url__table-wrapper__original__url__span"><%= url.original_url %></span>
             </td>
 
-            <td>
-              <span class="short-url__table-wrapper__clicks"><%= url.click_count || 0 %></span>
+            <td class="text-center">
+              <span class="short-url__table-wrapper__clicks">
+                <%= number_to_human(url.click_count || 0, 
+                      format: '%n%u', 
+                      precision: 1, 
+                      units: { thousand: 'k', million: 'm', billion: 'b' }
+                    ) %>
+              </span>
             </td>
 
             <td>

@@ -2,6 +2,10 @@
   display: contents;
 }
 
+.text-center {
+  text-align: center !important;
+}
+
 .short-url__field-error {
   color: $danger;
   font-size: 0.875rem;
