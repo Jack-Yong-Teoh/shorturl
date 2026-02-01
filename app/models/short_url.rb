@@ -1,24 +1,38 @@
 class ShortUrl < ApplicationRecord
-has_many :url_analytics, dependent: :destroy
+  has_many :url_analytics, dependent: :destroy
 
-validates :original_url, presence: true, format: URI.regexp(%w[http https])
-validates :short_code, presence: true, uniqueness: true, length: { maximum: 15 }
+  validates :original_url,
+            presence: { message: "This field can't be blank" },
+            format: {
+              with: URI::DEFAULT_PARSER.make_regexp(%w[http https]),
+              message: "must be a valid URL starting with http:// or https://"
+            }
 
-before_validation :generate_short_code, on: :create
-after_create_commit :fetch_title_async
+  validates :short_code,
+            uniqueness: { case_sensitive: false, message: "has already been taken" },
+            length: { in: 3..15, message: "must be between 3 and 15 chars" },
+            format: {
+              with: /\A[a-zA-Z0-9\-_]+\z/,
+              message: "can only contain letters, numbers, dashes(-), and underscores(_)"
+            },
+            allow_blank: true
 
-private
+  before_validation :generate_short_code, on: :create
 
-def generate_short_code
-  return if short_code.present?
+  after_create_commit :fetch_title_async
 
-  loop do
-    self.short_code = SecureRandom.alphanumeric(10)
-    break unless ShortUrl.exists?(short_code: short_code)
+  private
+
+  def generate_short_code
+    return if short_code.present? || original_url.blank?
+
+    loop do
+      self.short_code = SecureRandom.alphanumeric(8)
+      break unless ShortUrl.exists?(short_code: short_code)
+    end
   end
-end
 
-def fetch_title_async
-  UpdateTitleJob.perform_later(self.id)
-end
+  def fetch_title_async
+    UpdateTitleJob.perform_later(self.id)
+  end
 end

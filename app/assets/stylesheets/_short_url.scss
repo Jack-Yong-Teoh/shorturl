@@ -1,3 +1,5 @@
+@use "sass:color";
+
 .short-url {
   max-width: to-rem(800);
   margin: to-rem(64) auto;
@@ -5,7 +7,6 @@
   font-family: -apple-system, sans-serif;
   color: $text-main;
 
-  // 1. Header Section
   &__header {
     text-align: center;
     margin-bottom: to-rem(32);
@@ -21,7 +22,6 @@
     }
   }
 
-  // 2. Alert Messages
   &__alert {
     padding: to-rem(16);
     border-radius: $radius;
@@ -29,18 +29,17 @@
 
     &--success {
       background-color: rgba($safe, 0.1);
-      color: darken($safe, 20%);
+      color: color.adjust($safe, $lightness: -20%);
       border: 1px solid rgba($safe, 0.2);
     }
 
     &--error {
       background-color: rgba($danger, 0.1);
-      color: darken($danger, 20%);
+      color: color.adjust($danger, $lightness: -20%);
       border: 1px solid rgba($danger, 0.2);
     }
   }
 
-  // 3. Form Card
   &__card {
     background: $card-bg;
     padding: to-rem(32);
@@ -51,20 +50,23 @@
     &__form-group {
       margin-bottom: to-rem(24);
 
-      label {
+      &__title {
         display: block;
         font-weight: 600;
         margin-bottom: to-rem(8);
       }
 
-      input[type="text"] {
+      &__input {
         width: 100%;
         padding: to-rem(12);
         border: 1px solid $border-color;
         border-radius: $radius;
         font-size: to-rem(16);
         box-sizing: border-box;
-        transition: all 0.2s;
+        transition:
+          border-color 0.2s,
+          background-color 0.2s,
+          box-shadow 0.2s;
 
         &:focus {
           outline: none;
@@ -78,22 +80,41 @@
         color: $text-muted;
         margin-top: to-rem(4);
       }
+    }
 
-      &__prefix {
-        display: flex;
-        align-items: center;
-        gap: to-rem(8);
+    &__prefix {
+      display: flex;
+      align-items: center;
+      gap: to-rem(8);
+      width: 100%;
 
-        span {
-          background: $bg-color;
-          color: $text-muted;
-          padding: to-rem(12);
-          border: 1px solid $border-color;
-          border-radius: $radius;
-        }
+      &__span {
+        flex-shrink: 0;
+        box-sizing: border-box;
+        background: $bg-color;
+        color: $text-muted;
+        padding: to-rem(12);
+        border: 1px solid $border-color;
+        border-radius: $radius;
+      }
 
-        input {
-          flex: 1;
+      &__input {
+        flex: 1 1 0%;
+        min-width: 0 !important;
+        padding: to-rem(12);
+        border: 1px solid $border-color;
+        border-radius: $radius;
+        font-size: to-rem(16);
+        box-sizing: border-box;
+        transition:
+          border-color 0.2s,
+          background-color 0.2s,
+          box-shadow 0.2s;
+
+        &:focus {
+          outline: none;
+          border-color: $primary;
+          box-shadow: 0 0 0 3px rgba($primary, 0.2);
         }
       }
     }
@@ -117,7 +138,6 @@
     }
   }
 
-  // 4. Table Section
   &__table-wrapper {
     background: $card-bg;
     border-radius: $radius;
@@ -136,7 +156,7 @@
       }
 
       th {
-        background-color: lighten($bg-color, 2%);
+        background-color: color.adjust($bg-color, $lightness: 2%);
         font-weight: 600;
         font-size: to-rem(14);
         color: $text-muted;
@@ -144,10 +164,9 @@
       }
 
       tr:hover {
-        background-color: lighten($bg-color, 4%);
+        background-color: color.adjust($bg-color, $lightness: 4%);
       }
 
-      // Specifically targeting links inside table
       a {
         color: $primary;
         text-decoration: none;
@@ -165,5 +184,72 @@
       font-size: to-rem(12);
       font-weight: 600;
     }
+  }
+
+  .history-short-link {
+    color: $primary;
+    font-weight: 600;
+    text-decoration: none;
+    margin-right: to-rem(8);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .copy-icon {
+    color: $text-muted;
+    cursor: pointer;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  .btn-stats {
+    display: inline-block;
+    padding: to-rem(6) to-rem(12);
+    border: 1px solid $border-color;
+    border-radius: to-rem(6);
+    color: $text-muted;
+    text-decoration: none !important;
+    font-size: to-rem(14);
+    font-weight: 500;
+    transition: all 0.2s;
+    cursor: pointer;
+
+    &:hover {
+      background-color: color.adjust($bg-color, $lightness: 2%);
+      border-color: $primary;
+      color: $primary;
+    }
+  }
+
+  &__public__global__list {
+    color: $text-muted;
+    text-decoration: none;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+}
+
+.copy-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  margin-left: to-rem(8);
+  cursor: pointer;
+  color: $text-muted;
+  transition: color 0.2s;
+
+  svg {
+    width: to-rem(16);
+    height: to-rem(16);
+  }
+
+  &:hover {
+    color: $primary;
   }
 }

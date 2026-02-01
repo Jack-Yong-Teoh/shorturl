@@ -11,11 +11,10 @@ class UrlsController < ApplicationController
     @short_url = ShortUrl.new(url_params)
 
     if @short_url.save
-      # [修改] 成功后跳回首页 (new)，并通过 params 传递新链接的数据
-      # 这样前端 JS 就能拿到数据并存入 localStorage
       redirect_to root_path(
         created_code: @short_url.short_code,
         created_original: @short_url.original_url,
+        created_id: @short_url.id,
         notice: "Short URL Generated Successfully"
       )
     else

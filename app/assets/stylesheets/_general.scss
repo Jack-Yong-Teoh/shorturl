@@ -1,0 +1,98 @@
+.field_with_errors {
+  display: contents;
+}
+
+.short-url__field-error {
+  color: $danger;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+.input-error {
+  border-color: $danger !important;
+  background-color: $danger-bg !important;
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2) !important;
+  }
+}
+
+.copy-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  margin-left: to-rem(8);
+  cursor: pointer;
+  color: $text-muted;
+  transition: color 0.2s;
+  position: relative;
+
+  svg {
+    width: to-rem(16);
+    height: to-rem(16);
+  }
+
+  &:hover {
+    color: $primary;
+  }
+
+  // --- TOOLTIP ---
+  &::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 135%;
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+    background-color: $white;
+    color: $text-main;
+    border: 1px solid $border-color;
+    padding: to-rem(6) to-rem(12);
+    border-radius: to-rem(6);
+    font-size: to-rem(12);
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s;
+    z-index: 10;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+
+    border-width: 5px;
+    border-style: solid;
+    border-color: $white transparent transparent transparent;
+
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
+
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s;
+    z-index: 10;
+  }
+
+  &:hover::after,
+  &:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  &[data-tooltip="Copied!"]::after {
+    color: $primary;
+    font-weight: 600;
+  }
+}
