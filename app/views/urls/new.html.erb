@@ -4,7 +4,7 @@
 
   <div class="short-url__header">
     <h1>URL Shortener</h1>
-    <p>Shorten your links, track your clicks.</p>
+    <p>Because nobody likes a long link</p>
   </div>
 
 <div class="short-url__card">
@@ -28,7 +28,7 @@
         <%= f.label :short_code, "Custom Alias (Optional)", class: "short-url__card__form-group__title" %>
         
         <div class="short-url__card__prefix">
-          <span class="short-url__card__prefix__span">shorturl.jackyong.dev/</span>
+          <span class="short-url__card__prefix__span">shorturl.jackyong.dev</span> /
           <%= f.text_field :short_code, 
               placeholder: "my-custom-link", 
               class: "short-url__card__prefix__input #{@short_url.errors[:short_code].any? ? 'input-error' : ''}" %>
@@ -48,7 +48,7 @@
 
   <div id="local-history-section" style="display: none;" data-local-history-target="section">
     <div class="short-url__header" style="text-align: left; margin-bottom: 1rem;">
-      <h3>My Recent URLs</h3>
+      <h3>Your Recent URLs</h3>
     </>
 
     <div class="short-url__table-wrapper">

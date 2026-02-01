@@ -11,34 +11,43 @@
     padding: 0 to-rem(16);
     height: to-rem(64);
 
+    @media (max-width: 769px) {
+      padding: 0 to-rem(10);
+    }
+
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
 
   &__logo {
-    a {
+    &__link {
       text-decoration: none;
-      font-weight: 700;
-      font-size: to-rem(20);
-      color: $text-main;
       display: flex;
       align-items: center;
-      gap: to-rem(8);
     }
 
-    &__icon {
-      font-size: to-rem(24);
+    &__image {
+      width: 100%;
+      height: to-rem(40);
+
+      @media (max-width: 769px) {
+        height: to-rem(32);
+      }
     }
   }
 
   &__links {
     display: flex;
     gap: to-rem(32);
-    margin: 0 to-rem(10);
+    margin: 0 to-rem(15);
 
     @media (max-width: 769px) {
       gap: to-rem(20);
+    }
+
+    @media (max-width: 480px) {
+      gap: to-rem(12);
     }
   }
 
@@ -48,6 +57,14 @@
     font-weight: 500;
     font-size: to-rem(15);
     transition: color 0.2s;
+
+    @media (max-width: 769px) {
+      font-size: to-rem(13);
+    }
+
+    @media (max-width: 480px) {
+      font-size: to-rem(12);
+    }
 
     &:hover {
       color: $primary;
@@ -73,6 +90,11 @@
       font-size: to-rem(14);
       font-weight: 500;
       transition: all 0.2s ease;
+
+      @media (max-width: 769px) {
+        padding: to-rem(5) to-rem(10);
+        font-size: to-rem(12);
+      }
 
       &:hover {
         border-color: $primary;

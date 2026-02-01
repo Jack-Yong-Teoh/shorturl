@@ -19,4 +19,12 @@ module ApplicationHelper
 
     ""
   end
+
+  def active_page_path
+    if controller_name == "urls" && action_name == "create"
+      return root_path
+    end
+
+    request.path
+  end
 end

@@ -3,6 +3,7 @@
 <head>
     <title>CG ShortURL</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -13,17 +14,16 @@
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
   </head>
 
-  <body>
+  <body data-active-path="<%= active_page_path %>">
     <%= render "layouts/navbar" %>
-    <% flash.each do |key, message| %>
-      <div data-controller="toast" class="toast-container toast-<%= key %>">
-        <% if key == "notice" %>
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        <% end %>
-        
-        <span><%= message %></span>
-      </div>
-    <% end %>
-    <%= yield %>
+    <div id="flash-messages">
+      <%= render "layouts/flashes" %>
+    </div>
+    <main>
+      <%= yield %>
+    </main>
+    <%= render "layouts/footer" %>
   </body>
 </html>
+
+

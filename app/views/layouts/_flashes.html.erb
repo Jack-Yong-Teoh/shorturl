@@ -1,0 +1,8 @@
+<% flash.each do |key, message| %>
+  <div data-controller="toast" class="toast-container toast-<%= key %>">
+    <% if key == "notice" %>
+      <%= embedded_svg("icons/check-circle.svg") %>
+    <% end %>
+    <span><%= message %></span>
+  </div>
+<% end %>
