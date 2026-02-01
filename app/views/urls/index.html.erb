@@ -31,11 +31,7 @@
 
             <td class="text-center">
               <span class="short-url__table-wrapper__clicks">
-                <%= number_to_human(url.click_count || 0, 
-                      format: '%n%u', 
-                      precision: 1, 
-                      units: { thousand: 'k', million: 'm', billion: 'b' }
-                    ) %>
+                <%= format_number(url.click_count) || 0 %>
               </span>
             </td>
 

@@ -24,6 +24,7 @@ class UrlsController < ApplicationController
 
   def show
     @short_url = ShortUrl.find(params[:id])
+    @url_analytics = @short_url.url_analytics.order(created_at: :desc).page(params[:page]).per(10)
   end
 
   def visit

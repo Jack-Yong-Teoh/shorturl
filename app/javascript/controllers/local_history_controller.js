@@ -9,7 +9,9 @@ export default class extends Controller {
   connect() {
     this.storageKey = "my_short_urls";
     this.handleNewEntry();
-    this.renderHistory();
+    if (this.hasSectionTarget && this.hasTbodyTarget) {
+      this.renderHistory();
+    }
   }
 
   handleNewEntry() {
@@ -35,6 +37,7 @@ export default class extends Controller {
   }
 
   renderHistory() {
+    if (!this.hasSectionTarget || !this.hasTbodyTarget) return;
     const history = this.getHistory();
 
     if (history.length === 0) {
@@ -84,16 +87,29 @@ export default class extends Controller {
   }
 
   copy(event) {
+    event.preventDefault();
+
     const wrapper = event.currentTarget;
     const url = wrapper.dataset.url;
+
+    const originalTextSpan = wrapper.querySelector("span");
+    const originalText = originalTextSpan ? originalTextSpan.innerText : "Copy";
 
     navigator.clipboard
       .writeText(url)
       .then(() => {
         wrapper.setAttribute("data-tooltip", "Copied!");
+
+        if (originalTextSpan) {
+          originalTextSpan.innerText = "Copied!";
+        }
+
         setTimeout(() => {
           wrapper.setAttribute("data-tooltip", "Copy");
-        }, 1000);
+          if (originalTextSpan) {
+            originalTextSpan.innerText = originalText;
+          }
+        }, 1500);
       })
       .catch((err) => console.error("Failed to copy", err));
   }
