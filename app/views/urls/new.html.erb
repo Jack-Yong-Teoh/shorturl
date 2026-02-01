@@ -1,0 +1,143 @@
+<div class="short-url">
+  <div class="short-url__header">
+    <h1>URL Shortener</h1>
+    <p>Shorten your links, track your clicks.</p>
+  </div>
+
+  <% if flash[:notice] %>
+    <div class="short-url__alert short-url__alert--success"><%= flash[:notice] %></div>
+  <% end %>
+
+  <% if @short_url.errors.any? %>
+    <div class="short-url__alert short-url__alert--error">
+      <ul>
+        <% @short_url.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="short-url__card">
+    <%= form_with model: @short_url, url: urls_path, local: true do |f| %>
+      <div class="short-url__card__form-group">
+        <%= f.label :original_url, "Paste your long link here" %>
+        <%= f.text_field :original_url, placeholder: "https://example.com/very/long/url..." %>
+      </div>
+
+      <div class="short-url__card__form-group">
+        <%= f.label :short_code, "Custom Alias (Optional)" %>
+        <div class="short-url__card__form-group__prefix">
+          <span>shorturl.jackyong.dev/</span>
+          <%= f.text_field :short_code, placeholder: "my-custom-link" %>
+        </div>
+      </div>
+      <%= f.submit "Shorten URL", class: "short-url__card__btn" %>
+    <% end %>
+  </div>
+
+  <div id="local-history-section" style="display: none;">
+    <div class="short-url__header" style="text-align: left; margin-bottom: 1rem;">
+      <h3>My Recent URLs</h3>
+    </div>
+
+    <div class="short-url__table-wrapper">
+      <table id="history-table">
+        <thead>
+          <tr>
+            <th>Short Link</th>
+            <th>Original URL</th>
+            <th style="width: 100px;">Action</th>
+          </tr>
+        </thead>
+        <tbody id="history-tbody">
+          </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <div style="text-align: center; margin-top: 2rem;">
+     <%= link_to "View Public Global List →", urls_path, style: "color: #6b7280; text-decoration: none;" %>
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener("turbo:load", function() {
+    const STORAGE_KEY = "my_short_urls";
+    
+    // 1. 检查 URL 参数，看是否有新生成的链接需要保存
+    const urlParams = new URLSearchParams(window.location.search);
+    const newCode = urlParams.get('created_code');
+    const newOriginal = urlParams.get('created_original');
+
+    if (newCode && newOriginal) {
+      saveToLocal(newCode, newOriginal);
+      // 清理 URL 参数，让地址栏变干净，防止刷新重复添加
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    // 2. 渲染列表
+    renderHistory();
+
+    // --- Helper Functions ---
+
+    function saveToLocal(code, original) {
+      let history = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      
+      // 添加到最前面
+      history.unshift({
+        code: code,
+        original: original,
+        date: new Date().toISOString()
+      });
+
+      // 只保留最近 10 条
+      if (history.length > 10) history = history.slice(0, 10);
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    }
+
+    function renderHistory() {
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const container = document.getElementById("local-history-section");
+      const tbody = document.getElementById("history-tbody");
+
+      if (history.length === 0) {
+        container.style.display = "none";
+        return;
+      }
+
+      container.style.display = "block";
+      tbody.innerHTML = ""; // 清空
+
+      history.forEach(item => {
+        const shortUrl = `${window.location.origin}/${item.code}`;
+        const statsUrl = `${window.location.origin}/urls/${item.code}/stats`; // 注意：这里要确保后端能通过 code 查 stats，或者你需要存 id
+
+        // 既然 stats 需要 ID，而 localStorage 没存 ID，
+        // 我们可以简单地只放 Short Link 和 Copy 按钮，暂时不放 Stats 按钮
+        // 或者修改后端让 params 传回 ID。为了简单起见，这里先做 Copy 按钮。
+        
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <a href="${shortUrl}" target="_blank" style="color: #4bcc00; font-weight: 600; text-decoration: none;">
+              ${window.location.host}/${item.code}
+            </a>
+          </td>
+          <td style="max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #6b7280;">
+            ${item.original}
+          </td>
+          <td>
+            <button onclick="navigator.clipboard.writeText('${shortUrl}').then(() => alert('Copied!'))" 
+                    style="cursor: pointer; border: 1px solid #e5e7eb; background: white; border-radius: 4px; padding: 4px 8px;">
+              Copy
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+  });
+</script>

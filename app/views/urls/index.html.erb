@@ -1,47 +1,8 @@
 <div class="short-url">
   
-  <div class="short-url__header">
-    <h1>URL Shortener</h1>
-    <p>Shorten your links, track your clicks.</p>
-  </div>
-
-  <% if flash[:notice] %>
-    <div class="short-url__alert short-url__alert--success"><%= flash[:notice] %></div>
-  <% end %>
-
-  <% if @short_url.errors.any? %>
-    <div class="short-url__alert short-url__alert--error">
-      <strong>Whoops!</strong>
-      <ul>
-        <% @short_url.errors.full_messages.each do |msg| %>
-          <li><%= msg %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
-
-  <div class="short-url__card">
-    <%= form_with model: @short_url, url: urls_path, local: true do |f| %>
-      <div class="short-url__card__form-group">
-        <%= f.label :original_url, "Paste your long link here" %>
-        <%= f.text_field :original_url, placeholder: "https://example.com/very/long/url..." %>
-      </div>
-
-      <div class="short-url__card__form-group">
-        <%= f.label :short_code, "Custom Alias (Optional)" %>
-        <div class="short-url__card__form-group__prefix">
-          <span>shorturl.jackyong.dev/</span>
-          <%= f.text_field :short_code, placeholder: "my-custom-link" %>
-        </div>
-        <div class="short-url__card__form-group__hint">Leave empty for a random code. Max 15 chars.</div>
-      </div>
-
-      <%= f.submit "Shorten URL", class: "short-url__card__btn" %>
-    <% end %>
-  </div>
-
-  <div class="short-url__header" style="text-align: left; margin-bottom: 1rem;">
-    <h3>Recent URLs</h3>
+  <div class="short-url__header" style="display: flex; justify-content: space-between; align-items: center;">
+    <h3 style="margin: 0;">Recent URLs</h3>
+    <%= link_to "+ New Short Link", root_path, class: "short-url__card__btn", style: "width: auto; display: inline-block; padding: 0.5rem 1rem; margin: 0; font-size: 0.9rem; text-decoration: none;" %>
   </div>
 
   <div class="short-url__table-wrapper">
@@ -73,7 +34,7 @@
             </td>
 
             <td>
-               <button class="short-url__table-wrapper__badge" style="cursor: pointer; border: 1px solid #ccc;">Stats</button>
+               <%= link_to "Stats", stats_url_path(url), class: "short-url__table-wrapper__badge", style: "cursor: pointer; border: 1px solid #ccc; text-decoration: none; color: inherit;" %>
             </td>
           </tr>
         <% end %>

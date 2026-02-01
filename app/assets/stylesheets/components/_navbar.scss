@@ -1,0 +1,74 @@
+.navbar {
+  background-color: $card-bg;
+  border-bottom: 1px solid $border-color;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  &__container {
+    max-width: to-rem(1000);
+    margin: 0 auto;
+    padding: 0 to-rem(16);
+    height: to-rem(64);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__logo {
+    a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: to-rem(20);
+      color: $text-main;
+      display: flex;
+      align-items: center;
+      gap: to-rem(8);
+    }
+
+    &__icon {
+      font-size: to-rem(24);
+    }
+  }
+
+  &__links {
+    display: flex;
+    gap: to-rem(32);
+  }
+
+  &__link {
+    text-decoration: none;
+    color: $text-muted;
+    font-weight: 500;
+    font-size: to-rem(15);
+    transition: color 0.2s;
+
+    &:hover {
+      color: $primary;
+    }
+
+    &--active {
+      color: $primary;
+      font-weight: 600;
+    }
+  }
+
+  &__lang {
+    &__select {
+      background: $bg-color;
+      border: 1px solid $border-color;
+      border-radius: to-rem(6);
+      padding: to-rem(6) to-rem(12);
+      font-size: to-rem(14);
+      color: $text-main;
+      cursor: pointer;
+      outline: none;
+
+      &:focus {
+        border-color: $primary;
+      }
+    }
+  }
+}

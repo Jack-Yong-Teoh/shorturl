@@ -1,17 +1,25 @@
 class UrlsController < ApplicationController
   def index
+    @urls = ShortUrl.order(created_at: :desc).limit(20)
+  end
+
+  def new
     @short_url = ShortUrl.new
-    @urls = ShortUrl.order(created_at: :desc).limit(10)
   end
 
   def create
     @short_url = ShortUrl.new(url_params)
 
     if @short_url.save
-      redirect_to root_path, notice: "Short URL Generated Successfully"
+      # [修改] 成功后跳回首页 (new)，并通过 params 传递新链接的数据
+      # 这样前端 JS 就能拿到数据并存入 localStorage
+      redirect_to root_path(
+        created_code: @short_url.short_code,
+        created_original: @short_url.original_url,
+        notice: "Short URL Generated Successfully"
+      )
     else
-      @urls = ShortUrl.order(created_at: :desc).limit(10)
-      render :index, status: unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 

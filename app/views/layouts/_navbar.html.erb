@@ -1,0 +1,27 @@
+<nav class="navbar">
+  <div class="navbar__container">
+    
+    <div class="navbar__logo">
+      <%= link_to root_path do %>
+        <span class="navbar__logo__icon">🦎</span> CoinGecko
+      <% end %>
+    </div>
+
+    <div class="navbar__links">
+      <%= link_to "Home", root_path, class: "navbar__link #{'navbar__link--active' if current_page?(root_path)}" %>
+      
+      <%= link_to "Global", urls_path, class: "navbar__link #{'navbar__link--active' if current_page?(urls_path)}" %>
+      
+      <%= link_to "About", about_path, class: "navbar__link #{'navbar__link--active' if current_page?(about_path)}" %>
+    </div>
+
+    <div class="navbar__lang">
+      <select class="navbar__lang__select">
+        <option value="en">🇺🇸 EN</option>
+        <option value="zh">🇨🇳 CN</option>
+        <option value="ms">🇲🇾 MS</option>
+      </select>
+    </div>
+
+  </div>
+</nav>
