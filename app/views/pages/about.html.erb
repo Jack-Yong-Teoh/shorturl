@@ -1,2 +1,38 @@
-<h1>Pages#about</h1>
-<p>Find me in app/views/pages/about.html.erb</p>
+<div class="about">
+  <div class="about__header">
+    <%= image_tag("project/gecko-banner.webp", alt: "Gecko Shortener Banner", class: "about__banner") %>
+  </div>
+
+  <div class="about__content">
+    <h1 class="about__heading">Shorten. Share. Track.</h1>
+    
+    <p class="about__description">
+      Welcome to this project, a modern URL shortener built with Ruby on Rails. 
+      This application demonstrates clean architecture, efficient link management, and user-focused design.
+    </p>
+
+    <div class="about__divider"></div>
+
+    <div class="about__disclaimer">
+      <h3 class="about__disclaimer-title">
+        <%= embedded_svg("icons/info.svg") %>
+        Project Disclaimer
+      </h3>
+      <div class="about__disclaimer-text">
+        <p>
+          This application was developed as a technical demonstration for <strong>assessment purposes</strong>. 
+          It serves as a showcase of Ruby on Rails development practices including modern frontend integration, background job processing, data handling and full CI/CD deployment workflow on Cloud Server.
+        </p>
+        <p>
+          Please note:
+        </p>
+        <ul>
+          <li>This is <strong>not</strong> a commercial service.</li>
+          <li>Data persistence is not guaranteed and the database may be reset periodically.</li>
+          <li>No Service Level Agreement (SLA) is provided for uptime or availability.</li>
+          <li>The developer assumes no liability for the content of shortened URLs.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

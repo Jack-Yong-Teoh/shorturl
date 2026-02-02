@@ -1,0 +1,128 @@
+.about {
+  max-width: to-rem(800);
+  margin: to-rem(40) auto;
+  padding: 0 to-rem(20);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  color: $text-main;
+
+  &__banner {
+    width: 100%;
+    height: auto;
+    border-radius: $radius;
+    box-shadow: $shadow;
+    margin-bottom: to-rem(40);
+    display: block;
+  }
+
+  &__content {
+    background: $card-bg;
+    padding: to-rem(40);
+    border-radius: $radius;
+    box-shadow: $shadow;
+    text-align: center;
+
+    @media (max-width: 768px) {
+      padding: to-rem(30);
+    }
+  }
+
+  &__heading {
+    font-size: to-rem(36);
+    font-weight: 800;
+    margin-bottom: to-rem(24);
+    background: linear-gradient(135deg, $text-main 0%, $primary 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+
+    @media (max-width: 768px) {
+      font-size: to-rem(28);
+    }
+  }
+
+  &__description {
+    font-size: to-rem(18);
+    line-height: 1.7;
+    color: $text-muted;
+    margin-bottom: to-rem(32);
+    max-width: to-rem(600);
+    margin-left: auto;
+    margin-right: auto;
+
+    @media (max-width: 768px) {
+      font-size: to-rem(16);
+    }
+  }
+
+  &__divider {
+    height: 1px;
+    background-color: $border-color;
+    margin: to-rem(32) auto;
+    width: 60%;
+  }
+
+  &__disclaimer {
+    background-color: $bg-color;
+    border: 1px solid $border-color;
+    border-radius: $radius;
+    padding: to-rem(24);
+    text-align: left;
+    margin-top: to-rem(48);
+
+    &-title {
+      font-size: to-rem(18);
+      font-weight: 600;
+      color: $text-main;
+      margin-bottom: to-rem(16);
+      display: flex;
+      align-items: center;
+      gap: to-rem(10);
+
+      @media (max-width: 768px) {
+        font-size: to-rem(16);
+      }
+
+      .about__disclaimer-icon {
+        width: to-rem(24);
+        height: to-rem(24);
+      }
+    }
+
+    &-text {
+      font-size: to-rem(15);
+      line-height: 1.6;
+      color: $text-muted;
+      margin: 0;
+
+      @media (max-width: 768px) {
+        font-size: to-rem(14);
+      }
+
+      p {
+        margin-bottom: to-rem(12);
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+
+      strong {
+        font-weight: 600;
+        color: $text-main;
+      }
+
+      ul {
+        margin: to-rem(12) 0;
+        padding-left: to-rem(24);
+        list-style-type: disc;
+
+        li {
+          margin-bottom: to-rem(8);
+        }
+      }
+    }
+  }
+}

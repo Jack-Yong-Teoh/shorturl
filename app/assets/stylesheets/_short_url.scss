@@ -238,6 +238,28 @@
       }
     }
 
+    &__short__url {
+      max-width: to-rem(250);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &__short__url__local {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      max-width: to-rem(300);
+    }
+
+    &__short__url__local a {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
     &__original__url {
       max-width: to-rem(300);
       overflow: hidden;
@@ -276,40 +298,6 @@
         border-color: $primary !important;
         color: $primary !important;
       }
-    }
-  }
-
-  .history-short-link {
-    color: $primary;
-    font-weight: 600;
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-
-  .copy-icon {
-    color: $text-muted;
-    cursor: pointer;
-    transition: color 0.2s;
-
-    &:hover {
-      color: $primary;
-    }
-  }
-
-  &__public__global__list {
-    color: $text-muted;
-    font-size: to-rem(14);
-    text-decoration: none;
-
-    @media (max-width: 430px) {
-      font-size: to-rem(12);
-    }
-
-    &:hover {
-      color: $primary;
     }
   }
 

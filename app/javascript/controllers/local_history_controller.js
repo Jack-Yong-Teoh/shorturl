@@ -57,16 +57,16 @@ export default class extends Controller {
 
       tr.innerHTML = `
         <td>
-          <div style="display: flex; align-items: center;">
-            <a href="${shortUrlHref}" target="_blank" class="history-short-link">
-              ${fullShortUrl}
-            </a>
+          <div class="short-url__table-wrapper__short__url__local">
             <span class="copy-icon-wrapper" 
-                  data-action="click->local-history#copy" 
-                  data-url="${shortUrlHref}"
-                  data-tooltip="Copy">
+              data-action="click->local-history#copy" 
+              data-url="${shortUrlHref}"
+              data-tooltip="Copy">
               ${this.copyIconValue}
             </span>
+            <a href="${shortUrlHref}" target="_blank">
+              ${fullShortUrl}
+            </a>
           </div>
         </td>
         <td style="max-width: 250px;">
