@@ -1,5 +1,51 @@
+# .gitlab-ci.yml
+
 stages:
-  - deploy
+  - test # Stage 1: Run tests and linters
+  - deploy # Stage 2: Deploy to server (only if tests pass)
+
+test:
+  stage: test
+  image: ruby:3.4
+
+  services:
+    - postgres:15
+    - redis:7
+
+  variables:
+    # Configure Rails to use the temporary CI database
+    POSTGRES_DB: url_shortener_test
+    POSTGRES_USER: runner
+    POSTGRES_PASSWORD: ""
+    POSTGRES_HOST_AUTH_METHOD: trust
+    DATABASE_URL: "postgres://runner@postgres/url_shortener_test"
+    RAILS_ENV: test
+
+  before_script:
+    # Install dependencies required for testing
+    - apt-get update -q && apt-get install -yqq --no-install-recommends postgresql-client
+    - gem install bundler
+    - bundle config set --local path 'vendor/bundle'
+    - bundle install --jobs $(nproc) --retry 3
+
+  script:
+    # 1. Prepare the test database
+    - bin/rails db:create db:schema:load
+    # Precompile assets (for integration tests)
+    - bin/rails dartsass:build
+
+    # 2. Run Linter (Rubocop)
+    # Checks for code style issues. Fails if code is messy.
+    - bundle exec rubocop
+
+    # 3. Run Tests (RSpec)
+    # Checks for logic errors. Fails if bugs are found.
+    - bundle exec rspec
+
+  # Cache gems to speed up future test runs
+  cache:
+    paths:
+      - vendor/bundle
 
 deploy:
   stage: deploy
@@ -9,28 +55,27 @@ deploy:
   variables:
     DOCKER_HOST: tcp://docker:2375
   before_script:
-    # 1. Install necessary tools (Docker client & SSH agent)
+    # Install Kamal and SSH tools
     - apt-get update && apt-get install -y docker.io openssh-client
     - gem install kamal
 
-    # === SSH Configuration ===
-    # Setup SSH agent
+    # Setup SSH Agent
     - mkdir -p ~/.ssh
     - eval $(ssh-agent -s)
 
-    # Add Private Key (tr -d '\r' fixes potential formatting issues from GitLab variables)
+    # Add Private Key (tr -d '\r' handles newline issues)
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     - chmod 700 ~/.ssh
 
-    # Automatically scan and trust the Oracle server fingerprint to prevent "Host unknown" prompt
+    # Add Oracle Server Fingerprint (prevents "Are you sure?" prompt)
     - ssh-keyscan 134.185.87.119 >> ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
 
   script:
-    # 2. Deploy Command
-    # Use 'setup' for the first run (Installs Docker, Traefik, DB, Redis, and App)
-    # For future updates, you can change this to 'kamal deploy'
+    # Deploy Command
+    # Uses 'setup' for initial installation. Can be changed to 'kamal deploy' later.
     - kamal setup
 
+  # Only run deployment when pushing to the master branch
   only:
     - master
