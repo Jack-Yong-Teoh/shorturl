@@ -93,12 +93,10 @@ deploy:
         echo "RAILS_ENV=production" >> .env
         
         echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
-        docker-compose pull
-        
-        docker-compose up -d
-        
-        docker-compose exec -T web bin/rails db:migrate
 
+        docker-compose pull
+        docker compose up -d
+        docker compose exec -T web bin/rails db:migrate
         docker image prune -f
         
         echo "Deployment completed successfully!"
