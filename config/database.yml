@@ -6,6 +6,9 @@ default: &default
 development:
   <<: *default
   database: url_shortener_development
+  username: <%= ENV.fetch("POSTGRES_USER", "url_shortener") %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD", "password") %>
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
 
 test:
   <<: *default
