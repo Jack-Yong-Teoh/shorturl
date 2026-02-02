@@ -27,7 +27,7 @@ proxy:
 # 4. Registry Authentication
 registry:
   server: registry.gitlab.com
-  username: yongjack010413
+  username: <%= ENV["KAMAL_REGISTRY_USERNAME"] || "yongjack010413" %>
   password: KAMAL_REGISTRY_PASSWORD
 
 # 5. Environment Variables
