@@ -1,0 +1,26 @@
+<nav class="navbar" id="navbar" data-turbo-permanent data-controller="navbar" data-navbar-active-class="navbar__link--active">
+  <div class="navbar__container">
+    
+    <div class="navbar__logo">
+      <%= link_to root_path, class: "navbar__logo__link" do %>
+        <%= image_tag("project/geckologo.webp", alt: "geckologo", class: "navbar__logo__image") %>
+      <% end %>
+    </div>
+
+    <div class="navbar__links">
+      <%= link_to "Home", root_path, class: "navbar__link #{active_nav_class(root_path)}", data: { navbar_target: "link" } %>
+      
+      <%= link_to "Global", urls_path, class: "navbar__link #{active_nav_class(urls_path)}", data: { navbar_target: "link" } %>
+      
+      <%= link_to "About", about_path, class: "navbar__link #{active_nav_class(about_path)}", data: { navbar_target: "link" } %>
+    </div>
+
+    <div class="navbar__repo">
+      <%= link_to "https://gitlab.com/yongjack010413/url-shortener", target: "_blank", class: "navbar__repo__btn" do %>
+        <%= embedded_svg("icons/gitlab.svg") %>
+        <span class="navbar__repo__text">GitLab</span>
+      <% end %>
+    </div>
+
+  </div>
+</nav>

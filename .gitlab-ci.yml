@@ -1,0 +1,36 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  image: ruby:3.4
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+  before_script:
+    # 1. Install necessary tools (Docker client & SSH agent)
+    - apt-get update && apt-get install -y docker.io openssh-client
+    - gem install kamal
+
+    # === SSH Configuration ===
+    # Setup SSH agent
+    - mkdir -p ~/.ssh
+    - eval $(ssh-agent -s)
+
+    # Add Private Key (tr -d '\r' fixes potential formatting issues from GitLab variables)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - chmod 700 ~/.ssh
+
+    # Automatically scan and trust the Oracle server fingerprint to prevent "Host unknown" prompt
+    - ssh-keyscan 134.185.87.119 >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+
+  script:
+    # 2. Deploy Command
+    # Use 'setup' for the first run (Installs Docker, Traefik, DB, Redis, and App)
+    # For future updates, you can change this to 'kamal deploy'
+    - kamal setup
+
+  only:
+    - master

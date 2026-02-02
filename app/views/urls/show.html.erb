@@ -1,0 +1,136 @@
+<div class="short-url" data-controller="local-history" data-local-history-copy-icon-value="">
+  <div class="short-url__details__nav">
+    <%= link_to urls_path, class: "short-url__details__nav__back" do %>
+      <%= embedded_svg("icons/arrow-left.svg") %>
+      Back to Dashboard
+    <% end %>
+  <button class="short-url__details__nav__refresh" onclick="window.location.reload();">
+    <%= embedded_svg("icons/refresh.svg") %>
+    <span>Refresh</span>
+  </button>
+  </div>
+
+  <div class="short-url__details">
+    <div class="short-url__details__hero">
+      <div class="short-url__details__hero__content">
+
+        <div class="short-url__details__hero__label">Title:</div>
+        <div class="short-url__details__hero__row">
+          <div class="short-url__details__hero__title"><%= @short_url.title %></div>
+        </div>
+
+        <div class="short-url__details__hero__label">Shortened Link:</div>
+        <div class="short-url__details__hero__row">
+          <%= link_to short_url(short_code: @short_url.short_code), short_url(short_code: @short_url.short_code), target: "_blank", class: "short-url__details__hero__link" %>
+          
+        <button class="short-url__details__hero__copy-btn" 
+                title="Copy"
+                data-action="click->local-history#copy"
+                data-url="<%= short_url(short_code: @short_url.short_code) %>">
+          <%= embedded_svg("icons/copy-lg.svg") %>
+          <span>Copy</span>
+        </button>
+        </div>
+
+        <div class="short-url__details__hero__divider"></div>
+
+        <div class="short-url__details__hero__meta">
+          <span class="short-url__details__hero__meta-label">Destination:</span>
+          <%= link_to @short_url.original_url, @short_url.original_url, target: "_blank", class: "short-url__details__hero__meta-link" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="short-url__details__stats">
+      <div class="short-url__details__stats__card short-url__details__stats__card--primary">
+        <div class="short-url__details__stats__icon">
+          <%= embedded_svg("icons/stats.svg") %>
+        </div>
+        <div class="short-url__details__stats__info">
+          <span class="short-url__details__stats__label">Total Clicks</span>
+          <span class="short-url__details__stats__value"><%= format_number_commas(@short_url.click_count || 0) %></span>
+        </div>
+      </div>
+
+      <div class="short-url__details__stats__card">
+        <div class="short-url__details__stats__icon">
+          <%= embedded_svg("icons/calendar.svg") %>
+        </div>
+        <div class="short-url__details__stats__info">
+          <span class="short-url__details__stats__label">Created Date</span>
+          <span class="short-url__details__stats__value"><%= @short_url.created_at.strftime("%b %d, %Y") %></span>
+        </div>
+      </div>
+      
+      <div class="short-url__details__stats__card">
+        <div class="short-url__details__stats__icon">
+          <%= embedded_svg("icons/reference-id.svg") %>
+        </div>
+        <div class="short-url__details__stats__info">
+          <span class="short-url__details__stats__label">Reference ID</span>
+          <span class="short-url__details__stats__value">#<%= @short_url.id %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="short-url__details__analytics-container">
+    
+    <div class="short-url__details__card">
+      <div class="short-url__details__card-header">
+        <h3 class="short-url__details__card-title">Recent Activity Log</h3>
+      </div>
+      
+      <div class="short-url__details__table-wrapper">
+        <table class="short-url__details__table">
+          <thead>
+            <tr>
+              <th width="25%">Time</th>
+              <th width="35%">IP Address</th>
+              <th width="40%">Location</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @url_analytics.each do |analytic| %>
+              <tr>
+                <td>
+                  <div class="short-url__details__time-cell">
+                    <span class="time-main"><%= analytic.created_at.strftime("%H:%M") %></span>
+                    <span class="time-sub"><%= analytic.created_at.strftime("%b %d, %Y") %></span>
+                  </div>
+                </td>
+                <td>
+                  <span class="short-url__details__ip-badge">
+                    <%= analytic.ip_address || "Unknown" %>
+                  </span>
+                </td>
+                <td>
+                  <% if analytic.city.present? || analytic.country.present? %>
+                    <span class="short-url__details__location">
+                      <%= embedded_svg("icons/location.svg") %>
+                      <%= [analytic.city, analytic.country].compact.join(", ") %>
+                    </span>
+                  <% else %>
+                    <span class="text-muted">-</span>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+            
+            <% if @url_analytics.empty? %>
+              <tr>
+                <td colspan="3" style="text-align: center; padding: 40px;">
+                  <div style="color: #999; margin-bottom: 8px;">No activity found</div>
+                  <div style="font-size: 12px; color: #ccc;">Share your link to start tracking</div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="short-url__pagination">
+        <%= paginate @url_analytics %>
+      </div>
+    </div>
+  </div>
