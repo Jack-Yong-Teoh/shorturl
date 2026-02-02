@@ -1,7 +1,7 @@
 # .gitlab-ci.yml
 
 stages:
-  # - test # Stage 1: Run tests and linters
+  - test # Stage 1: Run tests and linters
   - deploy # Stage 2: Deploy to server (only if tests pass)
 
 test:
