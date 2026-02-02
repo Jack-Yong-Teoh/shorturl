@@ -1,8 +1,61 @@
-# Omakase Ruby styling for Rails
-inherit_gem: { rubocop-rails-omakase: rubocop.yml }
+require:
+  - rubocop-rails
+  - rubocop-performance
 
-# Overwrite or add rules to create your own house style
-#
-# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
-# Layout/SpaceInsideArrayLiteralBrackets:
-#   Enabled: false
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.2
+  Exclude:
+    - "db/schema.rb"
+    - "bin/**/*"
+    - "node_modules/**/*"
+    - "config/**/*"
+    - "vendor/**/*"
+    - "spec/**/*" # Temporarily ignore spec files to focus on business logic
+
+# ─── Rails Style Adjustments ───
+
+# Disable locale text checks (e.g. allowing strings in controllers/models)
+Rails/I18nLocaleTexts:
+  Enabled: false
+
+# Allow longer classes (Default 100 is too short for real-world Rails models)
+Metrics/ClassLength:
+  Max: 150
+
+# Allow longer methods (Default 10 is too strict, 20 is reasonable)
+Metrics/MethodLength:
+  Max: 20
+
+# Allow higher complexity for logical branching
+Metrics/AbcSize:
+  Max: 25
+
+# Enforce single quotes for consistency
+Style/StringLiterals:
+  EnforcedStyle: single_quotes
+
+# Allow ASCII comments (Disabled to allow non-English characters if needed)
+Style/AsciiComments:
+  Enabled: false
+
+# Disable mandatory class documentation
+Style/Documentation:
+  Enabled: false
+
+# Allow long numeric literals in migrations (timestamps/versions)
+Style/NumericLiterals:
+  Exclude:
+    - "db/migrate/*"
+
+# Ignore BlockLength for Schema files (Auto-generated files are often long)
+Metrics/BlockLength:
+  Exclude:
+    - "db/schema.rb"
+    - "db/queue_schema.rb"
+    - "config/routes.rb"
+
+# Allow html_safe in ApplicationHelper (Use with caution)
+Rails/OutputSafety:
+  Exclude:
+    - "app/helpers/application_helper.rb"

@@ -1,0 +1,73 @@
+<div class="short-url" 
+     data-controller="local-history"
+     data-local-history-copy-icon-value='<%= embedded_svg("icons/copy.svg") %>'>
+
+  <div class="short-url__header">
+    <h1>URL Shortener</h1>
+    <p>Because nobody likes a long link</p>
+  </div>
+
+<div class="short-url__card">
+    <%= form_with model: @short_url, url: urls_path, local: true do |f| %>
+      
+      <div class="short-url__card__form-group">
+        <%= f.label :original_url, "Paste your long link here", class: "short-url__card__form-group__title" %>
+        
+        <%= f.text_field :original_url, 
+            placeholder: "https://example.com/very/long/url...", 
+            class: "short-url__card__form-group__input #{@short_url.errors[:original_url].any? ? 'input-error' : ''}" %>
+
+        <% if @short_url.errors[:original_url].any? %>
+          <div class="short-url__field-error">
+            <%= @short_url.errors[:original_url].first %>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="short-url__card__form-group">
+        <%= f.label :short_code, "Custom Alias (Optional)", class: "short-url__card__form-group__title" %>
+        
+        <div class="short-url__card__prefix">
+          <span class="short-url__card__prefix__span">shorturl.jackyong.dev</span> /
+          <%= f.text_field :short_code, 
+              placeholder: "my-custom-link", 
+              class: "short-url__card__prefix__input #{@short_url.errors[:short_code].any? ? 'input-error' : ''}" %>
+        </div>
+        
+        <div class="short-url__card__prefix__hint">Leave empty for a random code. Max 15 chars.</div>
+        <% if @short_url.errors[:short_code].any? %>
+          <div class="short-url__field-error">
+            Custom alias <%= @short_url.errors[:short_code].first %>
+          </div>
+        <% end %>
+      </div>
+
+      <%= f.submit "Shorten URL", class: "short-url__card__btn" %>
+    <% end %>
+  </div>
+
+  <div id="local-history-section" style="display: none;" data-local-history-target="section">
+    <div class="short-url__header" style="text-align: left; margin-bottom: 1rem;">
+      <h3>Your Recent URLs:</h3>
+    </>
+
+    <div class="short-url__table-wrapper">
+      <table id="history-table">
+        <thead>
+          <tr>
+            <th>Short Link</th>
+            <th>Original URL</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="history-tbody" data-local-history-target="tbody">
+          </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <div style="text-align: center; margin-top: 2rem;">
+     <%= link_to "View Public Global List →", urls_path, class: "short-url__public__global__list" %>
+  </div>
+
+</div>

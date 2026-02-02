@@ -1,0 +1,50 @@
+<div class="short-url">
+  
+  <div class="short-url__header" style="display: flex; justify-content: space-between; align-items: center;">
+    <h3 style="margin: 0;">Global URLs</h3>
+    <%= link_to "+ New Short Link", root_path, class: "short-url__card__btn", style: "width: auto; display: inline-block; padding: 0.5rem 1rem; margin: 0; font-size: 0.9rem; text-decoration: none;" %>
+  </div>
+
+  <div class="short-url__table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Short Link</th>
+          <th>Original URL</th>
+          <th class="text-center">Clicks</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @urls.each do |url| %>
+          <tr>
+            <td class= "short-url__table-wrapper__short__url">
+              <%= link_to short_url(short_code: url.short_code), short_url(short_code: url.short_code), target: "_blank" %>
+            </td>
+            
+            <td class= "short-url__table-wrapper__original__url">
+              <% if url.title.present? %>
+                <strong><%= url.title %></strong><br>
+              <% end %>
+              <span class="short-url__table-wrapper__original__url__span"><%= url.original_url %></span>
+            </td>
+
+            <td class="text-center">
+              <span class="short-url__table-wrapper__clicks">
+                <%= format_number(url.click_count) || 0 %>
+              </span>
+            </td>
+
+            <td>
+               <%= link_to "Stats", url_path(url), class: "short-url__table-wrapper__badge", style: "cursor: pointer; border: 1px solid #ccc; text-decoration: none; color: inherit;" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="short-url__pagination">
+    <%= paginate @urls, window: 1, outer_window: 1 %>
+  </div>
+</div>
