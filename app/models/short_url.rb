@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class ShortUrl < ApplicationRecord
   has_many :url_analytics, dependent: :destroy
 
@@ -5,15 +7,15 @@ class ShortUrl < ApplicationRecord
             presence: { message: "This field can't be blank" },
             format: {
               with: URI::DEFAULT_PARSER.make_regexp(%w[http https]),
-              message: "must be a valid URL starting with http:// or https://"
+              message: 'must be a valid URL starting with http:// or https://'
             }
 
   validates :short_code,
-            uniqueness: { case_sensitive: false, message: "has already been taken" },
-            length: { in: 3..15, message: "must be between 3 and 15 chars" },
+            uniqueness: { case_sensitive: false, message: 'has already been taken' },
+            length: { in: 3..15, message: 'must be between 3 and 15 chars' },
             format: {
               with: /\A[a-zA-Z0-9\-_]+\z/,
-              message: "can only contain letters, numbers, dashes(-), and underscores(_)"
+              message: 'can only contain letters, numbers, dashes(-), and underscores(_)'
             },
             allow_blank: true
 
@@ -33,6 +35,6 @@ class ShortUrl < ApplicationRecord
   end
 
   def fetch_title_async
-    UpdateTitleJob.perform_later(self.id)
+    UpdateTitleJob.perform_later(id)
   end
 end

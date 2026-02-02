@@ -1,4 +1,4 @@
-require "open-uri"
+# frozen_string_literal: true
 
 class UpdateTitleJob < ApplicationJob
   queue_as :default
@@ -8,11 +8,12 @@ class UpdateTitleJob < ApplicationJob
     return unless short_url
 
     begin
-      html = URI.open(short_url.original_url, read_timeout: 5).read
-      title = Nokogiri::HTML(html).title&.strip || "No Title Found"
-      short_url.update(title: title)
+      response = HTTParty.get(short_url.original_url, timeout: 5)
+      doc = Nokogiri::HTML(response.body)
+      title = doc.title&.strip.presence || 'No Title Found'
 
-    rescue => e
+      short_url.update(title: title)
+    rescue StandardError => e
       Rails.logger.error "Failed to fetch title for ShortURL ##{short_url_id}: #{e.message}"
     end
   end

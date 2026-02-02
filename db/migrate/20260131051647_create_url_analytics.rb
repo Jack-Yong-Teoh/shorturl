@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class CreateUrlAnalytics < ActiveRecord::Migration[8.1]
   def change
     create_table :url_analytics do |t|

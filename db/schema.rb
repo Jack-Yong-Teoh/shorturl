@@ -15,13 +15,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_31_051647) do
   enable_extension "pg_catalog.plpgsql"
 
   create_table "short_urls", force: :cascade do |t|
-    t.integer "click_count"
+    t.integer "click_count", default: 0, null: false
     t.datetime "created_at", null: false
-    t.text "original_url"
-    t.string "short_code"
+    t.text "original_url", null: false
+    t.string "short_code", null: false
     t.string "title"
     t.datetime "updated_at", null: false
-    t.index ["short_code"], name: "index_short_urls_on_short_code"
+    t.index ["short_code"], name: "index_short_urls_on_short_code", unique: true
   end
 
   create_table "url_analytics", force: :cascade do |t|

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class UrlAnalytic < ApplicationRecord
   belongs_to :short_url
 
@@ -6,6 +8,6 @@ class UrlAnalytic < ApplicationRecord
   private
 
   def geocode_analytic_async
-    GeolocateJob.perform_later(self.id)
+    GeolocateJob.perform_later(id)
   end
 end
