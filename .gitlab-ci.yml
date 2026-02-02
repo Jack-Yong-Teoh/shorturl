@@ -67,6 +67,9 @@ deploy:
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     - ssh-keyscan 134.185.87.119 >> ~/.ssh/known_hosts
 
+    # Login to GitLab registry on remote server for Docker buildx
+    - ssh opc@134.185.87.119 "echo $KAMAL_REGISTRY_PASSWORD | docker login registry.gitlab.com -u yongjack010413 --password-stdin"
+
   script: |
     echo "KAMAL_REGISTRY_PASSWORD length: ${#KAMAL_REGISTRY_PASSWORD}"
     export KAMAL_REGISTRY_PASSWORD="$KAMAL_REGISTRY_PASSWORD"
