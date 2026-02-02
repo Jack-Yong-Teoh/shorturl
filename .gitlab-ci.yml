@@ -50,32 +50,20 @@ test:
 deploy:
   stage: deploy
   image: ruby:3.4
-  services:
-    - docker:dind
-  variables:
-    DOCKER_HOST: tcp://docker:2375
+
   before_script:
-    # Install Kamal and SSH tools
-    - apt-get update && apt-get install -y docker.io openssh-client
+    - apt-get update && apt-get install -y openssh-client
     - gem install kamal
 
-    # Setup SSH Agent
     - mkdir -p ~/.ssh
     - eval $(ssh-agent -s)
-
-    # Add Private Key (tr -d '\r' handles newline issues)
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-    - chmod 700 ~/.ssh
-
-    # Add Oracle Server Fingerprint (prevents "Are you sure?" prompt)
     - ssh-keyscan 134.185.87.119 >> ~/.ssh/known_hosts
-    - chmod 644 ~/.ssh/known_hosts
 
-  script:
-    # Deploy Command
-    # Uses 'setup' for initial installation. Can be changed to 'kamal deploy' later.
-    - kamal setup
+  script: |
+    echo "KAMAL_REGISTRY_PASSWORD length: ${#KAMAL_REGISTRY_PASSWORD}"
+    export KAMAL_REGISTRY_PASSWORD="$KAMAL_REGISTRY_PASSWORD"
+    kamal setup
 
-  # Only run deployment when pushing to the master branch
   only:
     - master
