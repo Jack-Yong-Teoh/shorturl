@@ -31,6 +31,8 @@ test:
   script:
     # 1. Prepare the test database
     - bin/rails db:create db:schema:load
+    # Precompile assets (for integration tests)
+    - bin/rails dartsass:build
 
     # 2. Run Linter (Rubocop)
     # Checks for code style issues. Fails if code is messy.
