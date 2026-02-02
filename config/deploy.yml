@@ -3,6 +3,9 @@ service: url-shortener
 # 1. Image Configuration
 image: registry.gitlab.com/yongjack010413/url-shortener
 
+ssh:
+  user: opc
+
 # 2. Server Configuration (Updated with Sidekiq)
 servers:
   web:
