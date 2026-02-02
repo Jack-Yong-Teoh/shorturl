@@ -65,22 +65,28 @@ deploy:
     - eval $(ssh-agent -s)
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     - ssh-keyscan 134.185.87.119 >> ~/.ssh/known_hosts
-    - if [ -z "$KAMAL_REGISTRY_PASSWORD" ]; then echo "KAMAL_REGISTRY_PASSWORD is empty" && exit 1; fi
+
+    # Create the context as usual
     - export BUILD_CTX=kamal-remote-ssh-context
     - docker context create $BUILD_CTX --docker "host=ssh://opc@134.185.87.119" || true
-    - echo "$KAMAL_REGISTRY_PASSWORD" | docker --context $BUILD_CTX login registry.gitlab.com -u yongjack010413 --password-stdin
+
+    # OPTIONAL: We can keep this manual login as a sanity check, but use the CI variables
+    - echo "$CI_REGISTRY_PASSWORD" | docker --context $BUILD_CTX login registry.gitlab.com -u "$CI_REGISTRY_USER" --password-stdin
     - docker buildx create --name kamal-builder $BUILD_CTX || true
     - docker buildx inspect kamal-builder --bootstrap || true
-    - CLEAN_PASS=$(echo "$KAMAL_REGISTRY_PASSWORD" | tr -d '[:space:]')
-    - echo "$CLEAN_PASS" | ssh opc@134.185.87.119 "docker login registry.gitlab.com -u yongjack010413 --password-stdin"
 
   script: |
-    export KAMAL_REGISTRY_PASSWORD=$(echo "$KAMAL_REGISTRY_PASSWORD" | tr -d '[:space:]')
+    export KAMAL_REGISTRY_USERNAME="$CI_REGISTRY_USER"
+    export KAMAL_REGISTRY_PASSWORD="$CI_REGISTRY_PASSWORD"
     export RAILS_MASTER_KEY=$(echo "$RAILS_MASTER_KEY" | tr -d '[:space:]')
     export POSTGRES_PASSWORD=$(echo "$POSTGRES_PASSWORD" | tr -d '[:space:]')
-    echo "Checking variables..."
-    echo "KAMAL_REGISTRY_PASSWORD length: ${#KAMAL_REGISTRY_PASSWORD}"
-    env KAMAL_REGISTRY_PASSWORD=$KAMAL_REGISTRY_PASSWORD RAILS_MASTER_KEY=$RAILS_MASTER_KEY kamal setup
+
+    echo "Using GitLab CI User: $KAMAL_REGISTRY_USERNAME"
+
+    env KAMAL_REGISTRY_USERNAME=$KAMAL_REGISTRY_USERNAME \
+        KAMAL_REGISTRY_PASSWORD=$KAMAL_REGISTRY_PASSWORD \
+        RAILS_MASTER_KEY=$RAILS_MASTER_KEY \
+        kamal setup
 
   only:
     - master
