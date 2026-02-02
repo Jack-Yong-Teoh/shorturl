@@ -61,29 +61,26 @@ deploy:
   before_script:
     - apt-get update && apt-get install -y openssh-client docker.io
     - gem install kamal
-
     - mkdir -p ~/.ssh
     - eval $(ssh-agent -s)
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     - ssh-keyscan 134.185.87.119 >> ~/.ssh/known_hosts
-    - if [ -z "$KAMAL_REGISTRY_PASSWORD" ]; then echo "KAMAL_REGISTRY_PASSWORD is empty or not injected" && exit 1; fi
-
-    # Create docker context for remote host and ensure buildx builder has registry credentials
-    - export BUILD_CTX=kamal-remote-ssh---opc-134-185-87-119-context
-    - docker context create $BUILD_CTX --description "kamal-remote-ssh---opc-134-185-87-119 host" --docker "host=ssh://opc@134.185.87.119" || true
+    - if [ -z "$KAMAL_REGISTRY_PASSWORD" ]; then echo "KAMAL_REGISTRY_PASSWORD is empty" && exit 1; fi
+    - export BUILD_CTX=kamal-remote-ssh-context
+    - docker context create $BUILD_CTX --docker "host=ssh://opc@134.185.87.119" || true
     - echo "$KAMAL_REGISTRY_PASSWORD" | docker --context $BUILD_CTX login registry.gitlab.com -u yongjack010413 --password-stdin
-    - docker buildx create --name kamal-remote-ssh---opc-134-185-87-119 $BUILD_CTX || true
-    - docker buildx inspect kamal-remote-ssh---opc-134-185-87-119 --bootstrap || true
-
-    # Also login on remote host as a fallback
-    - echo "$KAMAL_REGISTRY_PASSWORD" | ssh opc@134.185.87.119 "docker login registry.gitlab.com -u yongjack010413 --password-stdin"
+    - docker buildx create --name kamal-builder $BUILD_CTX || true
+    - docker buildx inspect kamal-builder --bootstrap || true
+    - CLEAN_PASS=$(echo "$KAMAL_REGISTRY_PASSWORD" | tr -d '[:space:]')
+    - echo "$CLEAN_PASS" | ssh opc@134.185.87.119 "docker login registry.gitlab.com -u yongjack010413 --password-stdin"
 
   script: |
+    export KAMAL_REGISTRY_PASSWORD=$(echo "$KAMAL_REGISTRY_PASSWORD" | tr -d '[:space:]')
+    export RAILS_MASTER_KEY=$(echo "$RAILS_MASTER_KEY" | tr -d '[:space:]')
+    export POSTGRES_PASSWORD=$(echo "$POSTGRES_PASSWORD" | tr -d '[:space:]')
+    echo "Checking variables..."
     echo "KAMAL_REGISTRY_PASSWORD length: ${#KAMAL_REGISTRY_PASSWORD}"
-    export KAMAL_REGISTRY_PASSWORD="$KAMAL_REGISTRY_PASSWORD"
-    export RAILS_MASTER_KEY="$RAILS_MASTER_KEY"
-    export POSTGRES_PASSWORD="$POSTGRES_PASSWORD"
-    kamal setup
+    env KAMAL_REGISTRY_PASSWORD=$KAMAL_REGISTRY_PASSWORD RAILS_MASTER_KEY=$RAILS_MASTER_KEY kamal setup
 
   only:
     - master
