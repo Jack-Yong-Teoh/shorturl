@@ -36,6 +36,7 @@ env:
   secret:
     - RAILS_MASTER_KEY
     - POSTGRES_PASSWORD
+    - KAMAL_REGISTRY_PASSWORD
   clear:
     DB_HOST: url-shortener-db
     POSTGRES_USER: url_shortener
