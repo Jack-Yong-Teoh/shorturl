@@ -1,4 +1,5 @@
 class UrlsController < ApplicationController
+  rescue_from ActiveRecord::RecordNotFound, with: :handle_not_found
   def index
     @urls = ShortUrl.order(created_at: :desc).page(params[:page]).per(10)
   end
@@ -39,5 +40,15 @@ class UrlsController < ApplicationController
   def url_params
     # only permit original_url and short_code
     params.require(:short_url).permit(:original_url, :short_code)
+  end
+
+  def handle_not_found
+    message = if action_name == "visit"
+                "Sorry, the short URL you are trying to access does not exist."
+    else
+                "Sorry, the analytics details for this record could not be found."
+    end
+
+    redirect_to root_path, alert: message
   end
 end

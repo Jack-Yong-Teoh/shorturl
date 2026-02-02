@@ -6,9 +6,6 @@
 @import "../stylesheets/components/footer";
 @import "../stylesheets/about";
 
-// Google Font
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
-
 html {
   height: 100%;
 }
@@ -19,14 +16,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  font-family: -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

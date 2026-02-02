@@ -4,7 +4,6 @@
   max-width: to-rem(850);
   margin: to-rem(64) auto;
   padding: 0 to-rem(16);
-  font-family: -apple-system, sans-serif;
   color: $text-main;
 
   &__header {
@@ -298,6 +297,17 @@
         border-color: $primary !important;
         color: $primary !important;
       }
+    }
+  }
+
+  &__public__global__list {
+    color: $text-muted;
+    text-decoration: none;
+    font-size: to-rem(14);
+    margin-top: to-rem(8);
+
+    &:hover {
+      color: $primary;
     }
   }
 
