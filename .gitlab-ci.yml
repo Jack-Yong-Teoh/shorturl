@@ -85,7 +85,7 @@ deploy:
     - |
       ssh opc@134.185.87.119 << EOF
         set -e
-        cd ~/url-shortener
+        cd /home/opc/projects/url-shortener
         
         echo "RAILS_MASTER_KEY=$RAILS_MASTER_KEY" > .env
         echo "POSTGRES_PASSWORD=$POSTGRES_PASSWORD" >> .env
