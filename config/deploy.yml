@@ -1,7 +1,7 @@
 service: url-shortener
 
 # 1. Image Configuration
-image: registry.gitlab.com/yongjack010413/url-shortener
+image: yongjack010413/url-shortener
 
 ssh:
   user: opc
