@@ -16,7 +16,7 @@ RSpec.describe ShortUrl, type: :model do
         expect(build(:short_url, original_url: 'https://secure-site.org')).to be_valid
       end
 
-      it 'is invalid without a protocol (e.g. google.com)' do
+      it 'is invalid without a protocol' do
         short_url = build(:short_url, original_url: 'google.com')
         expect(short_url).to be_invalid
         expect(short_url.errors[:original_url]).to include('must be a valid URL starting with http:// or https://')

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class ShortUrl < ApplicationRecord
+  attribute :click_count, :integer, default: 0
   has_many :url_analytics, dependent: :destroy
 
   validates :original_url,
