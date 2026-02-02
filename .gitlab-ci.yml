@@ -51,23 +51,19 @@ test:
 build:
   stage: build
   image: docker:latest
-
   services:
     - docker:dind
-
   variables:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
-    DOCKER_DRIVER: overlay2
-
   before_script:
+    - mkdir -p ~/.docker/cli-plugins
+    - wget -O ~/.docker/cli-plugins/docker-buildx https://github.com/docker/buildx/releases/download/v0.12.1/buildx-v0.12.1.linux-amd64
+    - chmod +x ~/.docker/cli-plugins/docker-buildx
+    - docker buildx create --use
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-
   script:
-    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA -t $CI_REGISTRY_IMAGE:latest .
-    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
-    - docker push $CI_REGISTRY_IMAGE:latest
-
+    - docker buildx build --platform linux/arm64 -t $CI_REGISTRY_IMAGE:latest --push .
   only:
     - master
 
@@ -96,7 +92,11 @@ deploy:
 
         docker compose pull
         docker compose up -d
-        docker compose exec -T web bin/rails db:migrate
+        
+        echo "Waiting for the web service to be healthy..."
+        sleep 10 
+        
+        docker compose exec -T web bin/rails db:prepare
         docker image prune -f
         
         echo "Deployment completed successfully!"
