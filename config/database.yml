@@ -2,17 +2,18 @@ default: &default
   adapter: postgresql
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: <%= ENV["POSTGRES_USER"] %>
+  password: <%= ENV["POSTGRES_PASSWORD"] %>
 
 development:
   <<: *default
   database: url_shortener_development
-  username: <%= ENV.fetch("POSTGRES_USER", "url_shortener") %>
-  password: <%= ENV.fetch("POSTGRES_PASSWORD", "password") %>
   host: <%= ENV.fetch("DB_HOST", "localhost") %>
 
 test:
   <<: *default
   database: url_shortener_test
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
 
 production:
   <<: *default
