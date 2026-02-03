@@ -58,7 +58,9 @@
         </div>
         <div class="short-url__details__stats__info">
           <span class="short-url__details__stats__label">Created Date</span>
-          <span class="short-url__details__stats__value"><%= @short_url.created_at.strftime("%b %d, %Y") %></span>
+          <span class="short-url__details__stats__value">
+            <%= local_date(@short_url.created_at, "%b %d, %Y") %>
+        </span>
         </div>
       </div>
       
@@ -95,8 +97,12 @@
               <tr>
                 <td>
                   <div class="short-url__details__time-cell">
-                    <span class="time-main"><%= analytic.created_at.strftime("%H:%M") %></span>
-                    <span class="time-sub"><%= analytic.created_at.strftime("%b %d, %Y") %></span>
+                    <span class="time-main">
+                      <%= local_time(analytic.created_at, "%H:%M") %>
+                    </span>
+                    <span class="time-sub">
+                      <%= local_date(analytic.created_at, "%b %d, %Y") %>
+                    </span>
                   </div>
                 </td>
                 <td>
