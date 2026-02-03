@@ -1,6 +1,6 @@
-# 🔗 CG ShortURL - URL Shortener Service
-
 <div align="center">
+
+# 🔗 CG ShortURL - URL Shortener Service
 
 ![Ruby Version](https://img.shields.io/badge/Ruby-3.4.8-red?logo=ruby)
 ![Rails Version](https://img.shields.io/badge/Rails-8.1-red?logo=rubyonrails)
