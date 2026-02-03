@@ -7,10 +7,8 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-blue?logo=postgresql)
 ![Redis](https://img.shields.io/badge/Redis-7-red?logo=redis)
 ![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED?logo=docker)
-![License](https://img.shields.io/badge/License-MIT-green)
 
 **A modern, scalable URL shortening service built with Ruby on Rails**
-
 <br/>
 
 <a href="https://shorturl.jackyong.dev" target="_blank">
@@ -45,7 +43,8 @@ CG ShortURL is a microservice-based URL shortening platform similar to bit.ly an
 ✅ **URL Reusability** - Multiple short URLs can share the same target  
 ✅ **Geolocation Tracking** - Capture visitor location data  
 ✅ **Background Processing** - Async title fetching and geo lookup  
-✅ **Production Ready** - Dockerized with CI/CD pipeline
+✅ **Production Ready** - Dockerized with CI/CD pipeline  
+✅ **Mobile Friendly** - Fully-Optimised for Mobile View
 
 ---
 
@@ -73,6 +72,7 @@ CG ShortURL is a microservice-based URL shortening platform similar to bit.ly an
 - **GitLab CI/CD** for automated testing and deployment
 - **RSpec** test suite with high coverage
 - **Rubocop** for code quality enforcement
+- **Local Time** for client-side time zone formatting
 
 ---
 
@@ -98,6 +98,7 @@ CG ShortURL is a microservice-based URL shortening platform similar to bit.ly an
 - **GitLab CI/CD**
 - **Nginx** (production reverse proxy)
 - **Oracle Cloud Infrastructure**
+- **Certbot**
 
 ### Testing & Quality
 
@@ -114,11 +115,17 @@ CG ShortURL is a microservice-based URL shortening platform similar to bit.ly an
 - **Ruby** 3.4.8
 - **PostgreSQL** 15+
 - **Redis** 7+
-- **Docker & Docker Compose** (optional, but recommended)
+- **Docker & Docker Compose** (optional)
+
+### Scaffolding Tools
+
+- **Rails** 8.1 (`rails new` used to generate the project structure)
 
 ### Installation
 
-#### Option 1: Docker (Recommended)
+Note: Please remove the existing config/credentials.yml.enc and generate your own master.key and credentials before proceeding.
+
+#### Option 1: Docker
 
 ```bash
 # Clone the repository
@@ -135,7 +142,7 @@ docker-compose -f docker-compose.dev.yml up -d
 # Setup database
 docker-compose -f docker-compose.dev.yml exec web bundle exec rails db:create db:migrate db:seed
 
-# Visit http://localhost:3001
+# Visit http://localhost:3001 (Docker dev environment runs on port 3001)
 ```
 
 #### Option 2: Local Setup
@@ -160,7 +167,7 @@ bundle exec sidekiq
 # Start Rails server
 bin/dev
 
-# Visit http://localhost:3000
+# Visit http://localhost:3000 (Rails server runs on port 3000 locally)
 ```
 
 ### Environment Variables
@@ -168,12 +175,14 @@ bin/dev
 Create a `.env` file in the root directory:
 
 ```env
-RAILS_MASTER_KEY=your_master_key_here
-POSTGRES_PASSWORD=secure_password
-POSTGRES_USER=url_shortener
-POSTGRES_DB=url_shortener_development
-DB_HOST=localhost
-REDIS_URL=redis://localhost:6379/1
+# Rails master key (required)
+# Copy the content from the generated 'config/master.key' file
+RAILS_MASTER_KEY=paste_your_generated_key_here
+
+# === Production Password ===
+# Used only when running 'docker-compose.yml' (Production)
+POSTGRES_PASSWORD=yourpassword
+
 ```
 
 ---
@@ -187,14 +196,15 @@ REDIS_URL=redis://localhost:6379/1
 #### GeolocateJob
 
 - Fetches geolocation data from IP addresses
-- Uses external API (ipapi.co)
+- Uses the `geocoder` gem for lookups (configured via app initializers / ENV)
 - Runs asynchronously via Sidekiq
 
 #### UpdateTitleJob
 
-- Extracts HTML title from target URLs
-- Parses HTTP response headers
-- Updates ShortUrl record
+- Fetches the target page using the `httparty` gem
+- Parses HTML with `nokogiri` to extract the `<title>` element
+- Updates the `ShortUrl` record with the fetched title and logs failures
+- Runs asynchronously via Sidekiq
 
 ### Available Commands
 
@@ -288,7 +298,41 @@ Our GitLab CI pipeline runs:
 
 **Server**: Oracle Cloud Infrastructure (ARM64)  
 **Port**: 3001  
-**SSL**: Let's Encrypt (via Nginx)
+**SSL**: via Certbot + Nginx
+
+#### SSL / HTTPS
+
+We use Certbot (Let's Encrypt) together with Nginx as a reverse proxy to terminate TLS and proxy requests to the application running on the internal port (`3001`). Example steps:
+
+```bash
+# Install certbot and the nginx plugin (platform-dependent)
+sudo apt update
+sudo apt install certbot python3-certbot-nginx -y
+
+# Obtain a certificate for your domain and let certbot edit the Nginx site
+sudo certbot --nginx -d your-domain.com
+
+# Test renewal (this is run automatically by a system timer)
+sudo certbot renew --dry-run
+```
+
+Example minimal Nginx site (proxy to internal port 3001):
+
+```
+server {
+   listen 80;
+   server_name your-domain.com;
+
+   location / {
+      proxy_pass http://127.0.0.1:3001;
+      proxy_set_header Host $host;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+   }
+}
+```
+
+After running `certbot --nginx`, Certbot will obtain the certificate and update the Nginx configuration to listen on `443` and redirect `80` to `https`.
 
 ### Automated Deployment (CI/CD)
 
@@ -301,15 +345,15 @@ Every push to `master` branch triggers:
 
 ```bash
 # SSH into production server
-ssh opc@134.185.87.119
+ssh opc@your-server-ip-address
 
 # Navigate to project directory
-cd /home/opc/projects/url-shortener
+cd /home/your-project-directory
 
 # Run deployment script
-./deploy.sh
+./deploy.sh (modify based on your server directory, manual deployment only)
 
-# Or manually with docker-compose
+# Option 2: Manual docker-compose deployment
 docker compose build --pull
 docker compose up -d
 docker compose exec web bin/rails db:prepare
@@ -322,9 +366,10 @@ docker compose exec web bin/rails db:prepare
 ### Design Principles
 
 - **Minimalist**: Clean, distraction-free interface
-- **Responsive**: Mobile-first design with SCSS
+- **Responsive**: Mobile-friendly design with SCSS
 - **Fast**: Turbo Drive for instant page transitions
 - **Accessible**: Semantic HTML, ARIA labels
+- **Branding**: AI-generated images using Gemini 3 Nano Banana Pro
 
 ### User Flow
 
@@ -350,16 +395,16 @@ docker compose exec web bin/rails db:prepare
 - **All URLs (`/urls`)** - Paginated list of all shortened URLs from around the world
 - **URL Details (`/urls/:id`)** - Individual URL statistics (clicks, geolocation, timestamps)
 - **Redirect (`/:slug`)** - Redirect to target URL with analytics tracking
-- **About** - Service information
+- **About** - Project information and disclaimer
 
 ---
 
 ## 📞 Contact
 
-**Developer**: Jack Yong  
+**Developer**: Jack Yong Teoh  
 **Email**: yongjack010413@gmail.com  
 **Project Link**: [https://gitlab.com/yongjack010413/url-shortener](https://gitlab.com/yongjack010413/url-shortener)  
-**Live Demo**: [https://shorturl.jackyong.dev](https://shorturl.jackyong.dev)
+**Linkedin**: [https://www.linkedin.com/in/jack-yong-teoh-6334bb243/](https://www.linkedin.com/in/jack-yong-teoh-6334bb243/)
 
 ---
 
