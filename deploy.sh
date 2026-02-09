@@ -1,83 +1,53 @@
-#!/bin/bash
 
-# Deployment script for URL Shortener
-# This script should be run on the production server
 
 set -e
 
-echo "🚀 Starting deployment..."
-
-# Configuration
-PROJECT_DIR="/home/opc/url-shortener"
+PROJECT_DIR="/home/opc/projects/url-shortener"
 BACKUP_DIR="/home/opc/backups"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 
-# Colors for output
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 RED='\033[0;31m'
-NC='\033[0m' # No Color
+NC='\033[0m'
 
-# Function to print colored output
-print_status() {
-    echo -e "${GREEN}✓${NC} $1"
-}
+print_status() { echo -e "${GREEN}✓${NC} $1"; }
+print_warning() { echo -e "${YELLOW}⚠${NC} $1"; }
+print_error() { echo -e "${RED}✗${NC} $1"; }
 
-print_warning() {
-    echo -e "${YELLOW}⚠${NC} $1"
-}
+echo "Starting deployment..."
 
-print_error() {
-    echo -e "${RED}✗${NC} $1"
-}
-
-# Navigate to project directory
 cd "$PROJECT_DIR" || {
-    print_error "Project directory not found: $PROJECT_DIR"
+    print_error "Directory not found: $PROJECT_DIR"
     exit 1
 }
 
-# Backup database
-print_status "Creating database backup..."
+print_status "Backing up database..."
 mkdir -p "$BACKUP_DIR"
-docker-compose exec -T db pg_dump -U url_shortener url_shortener_production > "$BACKUP_DIR/db_backup_$TIMESTAMP.sql" || print_warning "Database backup failed (might not exist yet)"
+if docker compose exec -T db pg_dump -U url_shortener url_shortener_production > "$BACKUP_DIR/db_$TIMESTAMP.sql"; then
+    print_status "Backup saved to $BACKUP_DIR/db_$TIMESTAMP.sql"
+else
+    print_warning "Backup failed (Database might be down or initializing)"
+fi
 
-# Pull latest code
-print_status "Pulling latest code from Git..."
+print_status "Pulling code from Git..."
 git pull origin master
 
-# Pull latest Docker images
-print_status "Pulling latest Docker images..."
-docker-compose pull
+print_status "Building Docker images on server (ARM64)..."
+docker compose build --pull
 
-# Stop old containers
-print_status "Stopping old containers..."
-docker-compose down
+print_status "Recreating containers..."
+docker compose up -d --remove-orphans
 
-# Start new containers
-print_status "Starting new containers..."
-docker-compose up -d
+print_status "Running DB migrations..."
+docker compose exec -T web bundle exec rails db:prepare
 
-# Wait for services to be healthy
-print_status "Waiting for services to be healthy..."
-sleep 10
+print_status "Cleaning up old images and artifacts..."
+docker image prune -f
+docker system prune -f --volumes
 
-# Run database migrations
-print_status "Running database migrations..."
-docker-compose exec -T web bundle exec rails db:migrate || print_warning "Migrations failed or already up to date"
-
-# Clean up old Docker images
-print_status "Cleaning up old Docker images..."
-docker image prune -af --filter "until=24h"
-
-# Check container status
-print_status "Checking container status..."
-docker-compose ps
-
-# Keep only last 7 backups
-print_status "Cleaning old backups..."
+print_status "Rotating backups..."
 cd "$BACKUP_DIR"
-ls -t db_backup_*.sql | tail -n +8 | xargs -r rm
+ls -t db_*.sql | tail -n +8 | xargs -r rm --
 
-print_status "Deployment completed successfully! 🎉"
-print_status "Application is running at: http://$(hostname -I | awk '{print $1}'):3000"
+print_status "Deployment Success!"
