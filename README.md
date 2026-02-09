@@ -368,7 +368,6 @@ docker compose exec web bin/rails db:prepare
 - **Minimalist**: Clean, distraction-free interface
 - **Responsive**: Mobile-friendly design with SCSS
 - **Fast**: Turbo Drive for instant page transitions
-- **Accessible**: Semantic HTML, ARIA labels
 - **Branding**: AI-generated images using Gemini 3 Nano Banana Pro
 
 ### User Flow

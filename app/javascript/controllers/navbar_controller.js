@@ -6,31 +6,20 @@ export default class extends Controller {
 
   connect() {
     this.updateActive();
-    document.documentElement.addEventListener(
-      "turbo:load",
-      this.updateActive.bind(this),
-    );
+    this.onLoad = this.updateActive.bind(this);
+    window.addEventListener("turbo:load", this.onLoad);
   }
 
   disconnect() {
-    document.documentElement.removeEventListener(
-      "turbo:load",
-      this.updateActive.bind(this),
-    );
+    window.removeEventListener("turbo:load", this.onLoad);
   }
 
   updateActive() {
-    const bodyActivePath = document.body.dataset.activePath;
-    const currentPath = bodyActivePath || window.location.pathname;
+    const currentPath = window.location.pathname;
 
     this.linkTargets.forEach((link) => {
       const linkPath = new URL(link.href).pathname;
-
-      if (linkPath === currentPath) {
-        link.classList.add(this.activeClass);
-      } else {
-        link.classList.remove(this.activeClass);
-      }
+      link.classList.toggle(this.activeClass, linkPath === currentPath);
     });
   }
 }
